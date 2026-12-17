@@ -8,23 +8,28 @@ public class player : MonoBehaviour
     public int coins;
     public float moveSpeed = 5f;
     public float jumpForce = 10f;
-    public int Health = 1;
+    public int Health = 10;
     public Transform groundCheck;
     public float groundCheckRaduis = 0.2f;
     public LayerMask groundLayer;
     private Rigidbody2D rb;
     private bool isGrounded;
-
+    private AudioSource AudioSource;
     public int ExtraJumpsValue = 1;
     private int ExtraJumps;
     private SpriteRenderer spriteRenderer;
+    public AudioClip jumpClip;
+    public AudioClip hurtClip;
+    public float maxPitch = 1.1f;
+    public float minPitch = 0.9f;
 
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         ExtraJumps = ExtraJumpsValue;
-        spriteRenderer = GetComponent<SpriteRenderer>();  
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        AudioSource = GetComponent<AudioSource>();
     }
 
     void Update()
@@ -42,11 +47,13 @@ public class player : MonoBehaviour
             if (isGrounded)
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+                PlaySFX(jumpClip);
             }
             else if (ExtraJumps > 0)
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
                 ExtraJumps--;
+                PlaySFX(jumpClip);
             }
         }
       
@@ -59,7 +66,8 @@ public class player : MonoBehaviour
     {
         if(collision.gameObject.tag == "damage") 
         {
-            Health -= 1;
+            PlaySFX(hurtClip);
+            Health -= 5;
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             StartCoroutine(blinkRed());
 
@@ -82,5 +90,13 @@ public class player : MonoBehaviour
         UnityEngine.SceneManagement.SceneManager.LoadScene("game scene");
     
     }
+    public void PlaySFX(AudioClip audioClip, float volume = 1f)
+    {
+        AudioSource.pitch = Random.Range(minPitch, maxPitch);
+        AudioSource.PlayOneShot(audioClip, volume);
+    }
+
+
 }
+
 
