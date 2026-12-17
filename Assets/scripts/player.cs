@@ -5,9 +5,10 @@ using UnityEngine.UIElements;
 
 public class player : MonoBehaviour
 {
+    public int coins;
     public float moveSpeed = 5f;
     public float jumpForce = 10f;
-    public int Health = 10;
+    public int Health = 1;
     public Transform groundCheck;
     public float groundCheckRaduis = 0.2f;
     public LayerMask groundLayer;
@@ -58,7 +59,7 @@ public class player : MonoBehaviour
     {
         if(collision.gameObject.tag == "damage") 
         {
-            Health -= 5;
+            Health -= 1;
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             StartCoroutine(blinkRed());
 
